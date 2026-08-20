@@ -1,0 +1,300 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #2b2b2b;
+    background-image: radial-gradient(circle at center, #3a3a3a, #1a1a1a);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.calculator {
+    background: #e0e5ec;
+    width: 340px;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 
+        10px 10px 30px rgba(0,0,0,0.5),
+        -5px -5px 15px rgba(255,255,255,0.1),
+        inset 2px 2px 5px rgba(255,255,255,0.8),
+        inset -2px -2px 5px rgba(0,0,0,0.2);
+    /* Metallic/Plastic texture */
+    background: linear-gradient(135deg, #e6e9f0 0%, #eef1f5 100%);
+    position: relative;
+    border: 1px solid #c9d0d9;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.brand {
+    font-size: 14px;
+    color: #555;
+    text-align: left;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 1px rgba(255,255,255,0.8);
+}
+
+.mode-selector {
+    display: flex;
+    background: #e0e5ec;
+    border-radius: 20px;
+    padding: 3px;
+    box-shadow: 
+        inset 2px 2px 5px rgba(163,177,198,0.5), 
+        inset -2px -2px 5px rgba(255,255,255,0.8);
+}
+
+.mode-btn {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 15px;
+    cursor: pointer;
+    color: #777;
+    transition: all 0.2s ease;
+    user-select: none;
+    letter-spacing: 0.5px;
+}
+
+.mode-btn.active {
+    color: #ff8c00;
+    background: #e0e5ec;
+    box-shadow: 
+        2px 2px 4px rgba(163,177,198,0.5), 
+        -2px -2px 4px rgba(255,255,255,0.8),
+        inset 1px 1px 1px rgba(255,255,255,0.9);
+    text-shadow: 0.5px 0.5px 0.5px rgba(255,255,255,0.8);
+}
+
+.screen-container {
+    background: #b5bb9e; /* LCD color */
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 
+        inset 4px 4px 8px rgba(0,0,0,0.4),
+        inset -2px -2px 4px rgba(255,255,255,0.4),
+        1px 1px 2px rgba(255,255,255,0.8);
+    border: 3px solid #8e947d;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: #3b422d;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed rgba(59, 66, 45, 0.2);
+    padding-bottom: 4px;
+    user-select: none;
+    letter-spacing: 0.5px;
+}
+
+.status-indicator {
+    font-weight: bold;
+}
+
+.status-indicator.hidden {
+    display: none;
+}
+
+.screen {
+    font-family: 'Share Tech Mono', monospace;
+    text-align: right;
+    color: #2b3020;
+    text-shadow: 1px 1px 0px rgba(181, 187, 158, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    word-wrap: break-word;
+    word-break: break-all;
+    min-height: 80px;
+}
+
+.previous-operand {
+    font-size: 18px;
+    min-height: 24px;
+    opacity: 0.8;
+}
+
+.current-operand {
+    font-size: 42px;
+    line-height: 1.1;
+    overflow: hidden;
+}
+
+.extra-keypad-container {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    transform-origin: top;
+    transform: scaleY(0.8);
+    margin-bottom: 0;
+    width: 100%;
+}
+
+/* 展開狀態 */
+.calculator.mode-sci #extra-keypad-container,
+.calculator.mode-fin #extra-keypad-container {
+    max-height: 120px;
+    opacity: 1;
+    margin-bottom: 20px;
+    transform: scaleY(1);
+}
+
+.extra-keypad {
+    display: none;
+    gap: 10px;
+}
+
+.calculator.mode-sci #sci-keys {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.calculator.mode-fin #fin-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.btn.fn-btn {
+    height: 38px;
+    font-size: 13px;
+    background: #c3cad6;
+    color: #475569;
+    border-radius: 6px;
+    box-shadow: 
+        3px 3px 6px rgba(163,177,198,0.6), 
+        -3px -3px 6px rgba(255,255,255,0.8),
+        inset 1px 1px 1px rgba(255,255,255,0.7);
+    transition: all 0.1s ease;
+}
+
+.btn.fn-btn:active {
+    box-shadow: 
+        inset 3px 3px 6px rgba(163,177,198,0.7), 
+        inset -3px -3px 6px rgba(255,255,255,0.9);
+    transform: translateY(1px);
+}
+
+.btn.cpt-btn {
+    background: #4f6c96;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 
+        3px 3px 6px rgba(79,108,150,0.4), 
+        -2px -2px 5px rgba(255,255,255,0.8),
+        inset 1px 1px 1px rgba(255,255,255,0.3);
+}
+
+.btn.cpt-btn:active {
+    box-shadow: 
+        inset 3px 3px 6px rgba(79,108,150,0.6), 
+        inset -2px -2px 5px rgba(255,255,255,0.2);
+}
+
+.btn.TVM-btn {
+    background: #d9e1ec;
+    border: 1px solid #cbd5e1;
+    font-weight: 700;
+    color: #334155;
+}
+
+.btn.TVM-btn.has-value {
+    color: #ff8c00;
+    border-color: #fdba74;
+    box-shadow: 
+        3px 3px 6px rgba(163,177,198,0.6), 
+        -3px -3px 6px rgba(255,255,255,0.8),
+        inset 0px 0px 4px rgba(255, 140, 0, 0.4);
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #e0e5ec;
+    color: #333;
+    /* Physical 3D button effect */
+    box-shadow: 
+        4px 4px 8px rgba(163,177,198,0.7), 
+        -4px -4px 8px rgba(255,255,255,0.9),
+        inset 1px 1px 2px rgba(255,255,255,1);
+    transition: all 0.1s ease;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+.btn:active {
+    box-shadow: 
+        inset 4px 4px 8px rgba(163,177,198,0.7), 
+        inset -4px -4px 8px rgba(255,255,255,0.9);
+    transform: translateY(2px);
+}
+
+.btn.zero {
+    grid-column: span 2;
+    justify-content: flex-start;
+    padding-left: 25px;
+}
+
+.btn.operator {
+    background: #3b3b3b;
+    color: #fff;
+    box-shadow: 
+        4px 4px 8px rgba(0,0,0,0.3), 
+        -2px -2px 5px rgba(255,255,255,0.3),
+        inset 1px 1px 2px rgba(255,255,255,0.2);
+}
+
+.btn.operator:active {
+    box-shadow: 
+        inset 4px 4px 8px rgba(0,0,0,0.5), 
+        inset -2px -2px 5px rgba(255,255,255,0.1);
+}
+
+.btn.action-btn {
+    color: #d64545;
+}
+
+.btn.equals {
+    background: #ff8c00;
+    color: white;
+    box-shadow: 
+        4px 4px 8px rgba(180,90,0,0.4), 
+        -2px -2px 5px rgba(255,255,255,0.4),
+        inset 1px 1px 2px rgba(255,255,255,0.4);
+}
+
+.btn.equals:active {
+    box-shadow: 
+        inset 4px 4px 8px rgba(180,90,0,0.6), 
+        inset -2px -2px 5px rgba(255,255,255,0.2);
+}

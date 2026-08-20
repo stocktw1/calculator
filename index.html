@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>實體質感計算機</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="calculator">
+        <div class="header-container">
+            <div class="brand">CASIO-Style</div>
+            <div class="mode-selector">
+                <div class="mode-btn active" data-mode="std">STD</div>
+                <div class="mode-btn" data-mode="sci">SCI</div>
+                <div class="mode-btn" data-mode="fin">FIN</div>
+            </div>
+        </div>
+        <div class="screen-container">
+            <div class="status-bar">
+                <span id="angle-mode" class="status-indicator">DEG</span>
+                <span id="financial-indicator" class="status-indicator hidden">N:0 I/Y:0 PV:0 PMT:0 FV:0</span>
+            </div>
+            <div class="screen">
+                <div class="previous-operand" id="previous-operand"></div>
+                <div class="current-operand" id="current-operand">0</div>
+            </div>
+        </div>
+        
+        <!-- 可展開的額外鍵盤區 -->
+        <div class="extra-keypad-container" id="extra-keypad-container">
+            <!-- 科學計算按鍵群 -->
+            <div class="extra-keypad sci-keys" id="sci-keys">
+                <button class="btn fn-btn" data-fn="sin">sin</button>
+                <button class="btn fn-btn" data-fn="cos">cos</button>
+                <button class="btn fn-btn" data-fn="tan">tan</button>
+                <button class="btn fn-btn" data-fn="log">log</button>
+                <button class="btn fn-btn" data-fn="ln">ln</button>
+                <button class="btn fn-btn" data-fn="pow">xʸ</button>
+                <button class="btn fn-btn" data-fn="sqrt">√x</button>
+                <button class="btn fn-btn" data-fn="pi">π</button>
+                <button class="btn fn-btn" data-fn="e">e</button>
+                <button class="btn fn-btn toggle-angle" data-fn="angle">D/R</button>
+            </div>
+            <!-- 財務計算按鍵群 -->
+            <div class="extra-keypad fin-keys" id="fin-keys">
+                <button class="btn fn-btn cpt-btn" data-fin="cpt">CPT</button>
+                <button class="btn fn-btn TVM-btn" data-fin="n">N</button>
+                <button class="btn fn-btn TVM-btn" data-fin="iy">I/Y</button>
+                <button class="btn fn-btn TVM-btn" data-fin="pv">PV</button>
+                <button class="btn fn-btn TVM-btn" data-fin="pmt">PMT</button>
+                <button class="btn fn-btn TVM-btn" data-fin="fv">FV</button>
+                <button class="btn fn-btn" data-fin="simple">SMP</button>
+                <button class="btn fn-btn" data-fin="amort">AMT</button>
+            </div>
+        </div>
+        
+        <div class="keypad">
+            <button class="btn ac action-btn" data-action="clear">AC</button>
+            <button class="btn del action-btn" data-action="delete">DEL</button>
+            <button class="btn operator" data-action="operator">%</button>
+            <button class="btn operator" data-action="operator">÷</button>
+            
+            <button class="btn number" data-number="7">7</button>
+            <button class="btn number" data-number="8">8</button>
+            <button class="btn number" data-number="9">9</button>
+            <button class="btn operator" data-action="operator">×</button>
+            
+            <button class="btn number" data-number="4">4</button>
+            <button class="btn number" data-number="5">5</button>
+            <button class="btn number" data-number="6">6</button>
+            <button class="btn operator" data-action="operator">-</button>
+            
+            <button class="btn number" data-number="1">1</button>
+            <button class="btn number" data-number="2">2</button>
+            <button class="btn number" data-number="3">3</button>
+            <button class="btn operator" data-action="operator">+</button>
+            
+            <button class="btn number zero" data-number="0">0</button>
+            <button class="btn number" data-number=".">.</button>
+            <button class="btn equals" data-action="calculate">=</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
